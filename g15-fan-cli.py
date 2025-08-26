@@ -41,54 +41,54 @@ def parseAgrs():
 
 def perfMode():
     # Performance mode
-    # "\_SB.AMW3.WMAX 0 0x15 {0x01, 0xa1, 0x00, 0x00}"
+    # "\_SB.AMWW.WMAX 0 0x15 {0x01, 0xa1, 0x00, 0x00}"
     prelimChecks()
     notify_send('Activating performance mode')
-    executeAcpiCall('echo "\\_SB.AMW3.WMAX 0 0x15 {1, 0xa1, 0x00, 0x00}" > /proc/acpi/call')
+    executeAcpiCall('echo "\\_SB.AMWW.WMAX 0 0x15 {1, 0xa1, 0x00, 0x00}" > /proc/acpi/call')
 
 
 def balancedMode():
     # Balanced mode
-    # "\_SB.AMW3.WMAX 0 0x15 {0x01, 0xa0, 0x00, 0x00}"
+    # "\_SB.AMWW.WMAX 0 0x15 {0x01, 0xa0, 0x00, 0x00}"
     prelimChecks()
     notify_send('Activating balanced mode\nActivating powersave cpu governer')
-    executeAcpiCall('echo "\\_SB.AMW3.WMAX 0 0x15 {1, 0xa0, 0x00, 0x00}" > /proc/acpi/call')
+    executeAcpiCall('echo "\\_SB.AMWW.WMAX 0 0x15 {1, 0xa0, 0x00, 0x00}" > /proc/acpi/call')
     executeAcpiCall('echo powersave > /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor')
 
 
 
 def quietMode():
     # Quiet mode
-    # "\_SB.AMW3.WMAX 0 0x15 {0x01, 0xa3, 0x00, 0x00}"
+    # "\_SB.AMWW.WMAX 0 0x15 {0x01, 0xa3, 0x00, 0x00}"
     prelimChecks()
     notify_send('Activating quiet mode')
-    executeAcpiCall('echo "\\_SB.AMW3.WMAX 0 0x15 {1, 0xa3, 0x00, 0x00}" > /proc/acpi/call')
+    executeAcpiCall('echo "\\_SB.AMWW.WMAX 0 0x15 {1, 0xa3, 0x00, 0x00}" > /proc/acpi/call')
 
 
 def GMode():
     # Gmode
-    # "\_SB.AMW3.WMAX 0 0x15 {1, 0xab, 0x00, 0x00}"
-    # "\_SB.AMW3.WMAX 0 0x25 {1, 0x01, 0x00, 0x00}"
+    # "\_SB.AMWW.WMAX 0 0x15 {1, 0xab, 0x00, 0x00}"
+    # "\_SB.AMWW.WMAX 0 0x25 {1, 0x01, 0x00, 0x00}"
     if (queryGMode()):
         notify_send('Deactivating GMode\nActivating balanced mode\nActivating powersave cpu governer')
-        executeAcpiCall('echo "\\_SB.AMW3.WMAX 0 0x15 {1, 0xa0, 0x00, 0x00}" > /proc/acpi/call')
-        executeAcpiCall('echo "\\_SB.AMW3.WMAX 0 0x25 {1, 0x00, 0x00, 0x00}" > /proc/acpi/call')
+        executeAcpiCall('echo "\\_SB.AMWW.WMAX 0 0x15 {1, 0xa0, 0x00, 0x00}" > /proc/acpi/call')
+        executeAcpiCall('echo "\\_SB.AMWW.WMAX 0 0x25 {1, 0x00, 0x00, 0x00}" > /proc/acpi/call')
         executeAcpiCall('echo powersave > /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor')
 
     else:
         notify_send('Activating GMode\nActivating performance cpu governer')
-        executeAcpiCall('echo "\\_SB.AMW3.WMAX 0 0x15 {1, 0xab, 0x00, 0x00}" > /proc/acpi/call')
-        executeAcpiCall('echo "\\_SB.AMW3.WMAX 0 0x25 {1, 0x01, 0x00, 0x00}" > /proc/acpi/call')
+        executeAcpiCall('echo "\\_SB.AMWW.WMAX 0 0x15 {1, 0xab, 0x00, 0x00}" > /proc/acpi/call')
+        executeAcpiCall('echo "\\_SB.AMWW.WMAX 0 0x25 {1, 0x01, 0x00, 0x00}" > /proc/acpi/call')
         executeAcpiCall('echo performance > /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor')
         
 
 
 def queryGMode():
-    # "\_SB.AMW3.WMAX 0 0x14 {0x0b, 0x00, 0x00, 0x00}"
+    # "\_SB.AMWW.WMAX 0 0x14 {0x0b, 0x00, 0x00, 0x00}"
     # 0xab is on, else off
     prelimChecks()
     executeAcpiCall(
-        'echo "\\_SB.AMW3.WMAX 0 0x14 {0x0b, 0x00, 0x00, 0x00}" > /proc/acpi/call; cat /proc/acpi/call')
+        'echo "\\_SB.AMWW.WMAX 0 0x14 {0x0b, 0x00, 0x00, 0x00}" > /proc/acpi/call; cat /proc/acpi/call')
     if tmpShell.before.find('0xab') > 0:
         # fan on
         return True
